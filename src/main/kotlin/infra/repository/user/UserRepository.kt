@@ -21,7 +21,7 @@ class UserRepository(
 
     override suspend fun insertUser(user: User): Boolean {
         try {
-            usersCollection.insertOne(user).wasAcknowledged()
+            return usersCollection.insertOne(user).wasAcknowledged()
         }catch (ex: Exception){
             when(ex){
                 is MongoException -> logger.error("${ErrorCodes.DATABASE_ERROR}: ${ex.message}", ex)

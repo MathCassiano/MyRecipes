@@ -46,7 +46,7 @@ dependencies {
     implementation("io.insert-koin:koin-ktor:3.5.1")
 
     implementation("org.mongodb:mongodb-driver-kotlin-coroutine:5.1.0")
-    implementation("org.insert-koin:koin-logger-sl4j:3.5.1")
+    implementation("io.insert-koin:koin-logger-slf4j:3.5.1")
     implementation("org.mongodb:bson:4.11.1")
     implementation("at.favre.lib:bcrypt:0.10.2")
 

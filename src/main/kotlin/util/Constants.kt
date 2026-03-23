@@ -3,7 +3,7 @@ package com.br.util
 object Constants {
 
     const val MONGODB_URI_LOCAL = "MONGODB_URI_LOCAL"
-    const val MONGODB_DATABASE_NAME = "my_recipes_db"
+    const val DATABASE_NAME = "DATABASE_NAME"
 
     const val COST_FACTOR = 16
     const val DURATION_IN_SECONDS_QRCODE = 40
