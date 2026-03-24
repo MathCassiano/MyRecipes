@@ -1,9 +1,10 @@
 package com.br.application.routes
 
+import application.payloads.AuthUserRequest
 import com.br.application.payloads.requests.AddUserRequest
 import com.br.domain.services.user.AddUserService
 import com.br.util.Constants
-import com.br.util.ErrorCodes
+import infra.repository.user.LoginUserService
 import io.ktor.client.plugins.ServerResponseException
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.log
@@ -13,12 +14,36 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.application
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
+import util.ErrorCodes
 
 fun Route.usersRoutes(
-    addUserService: AddUserService
+    addUserService: AddUserService,
+    loginUserService: LoginUserService
 ) {
     route(Constants.USER_ROUTE){
             createUser(addUserService)
+            loginUser(loginUserService)
+    }
+}
+
+fun Route.loginUser(loginUserService: LoginUserService) {
+    post("/login") {
+        try {
+            val request = call.receiveNullable<AuthUserRequest>()
+            if(request != null){
+                val simpleResponse = loginUserService.loginUser(request)
+                if(simpleResponse.isSuccessful){
+                    call.respond(HttpStatusCode.OK, simpleResponse)
+                }else{
+                    call.respond(HttpStatusCode.BadRequest, simpleResponse)
+                }
+            }else{
+                call.respond(HttpStatusCode.BadRequest, ErrorCodes.UNKNOWN_ERROR.message)
+            }
+        }catch (e: ServerResponseException){
+            application.log.error(e.message)
+            call.respond(HttpStatusCode.BadRequest)
+        }
     }
 }
 

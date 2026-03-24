@@ -2,7 +2,7 @@ package com.br.domain.validations
 
 import com.br.application.payloads.reponses.SimpleResponse
 import com.br.application.payloads.requests.AddUserRequest
-import com.br.util.ErrorCodes
+import util.ErrorCodes
 import util.SuccessCodes
 
 fun interface AddValidationUserRequest {

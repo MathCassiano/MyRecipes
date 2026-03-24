@@ -1,16 +1,15 @@
 package com.br.infra.repository.user
 
 import com.br.util.Constants
-import com.br.util.ErrorCodes
 import com.mongodb.MongoException
 import com.mongodb.client.model.Filters
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import domain.entity.User
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.toList
 import org.bson.types.ObjectId
 import org.slf4j.LoggerFactory
+import util.ErrorCodes
 
 class UserRepository(
     mongoDatabase: MongoDatabase

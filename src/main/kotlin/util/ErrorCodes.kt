@@ -1,4 +1,4 @@
-package com.br.util
+package util
 
 enum class ErrorCodes(val message: String) {
 
@@ -6,6 +6,7 @@ enum class ErrorCodes(val message: String) {
     INCORRECT_PASSWORD("Senha incorreta"),
     USER_EMAIL_NOT_FOUND("Nenhum usuário com esse e-mail encontrado"),
     EMAIL_ALREADY_USED("E-mail já utilizado"),
+    LOGIN_SUCCESS("Usuário logado com sucesso"),
     REGISTRATION_ERROR("Erro ao fazer o cadastro"),
     USER_NOT_FOUND("Usuario não encontrado"),
     USER_NOT_LOGGED_IN("Não foi possível obter o usuário logado"),
