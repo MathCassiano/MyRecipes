@@ -1,6 +1,5 @@
 package com.br.domain.services.token
 
-import ch.qos.logback.core.spi.ErrorCodes
 import com.auth0.jwt.JWT
 import com.auth0.jwt.JWTVerifier
 import com.auth0.jwt.algorithms.Algorithm
@@ -21,7 +20,7 @@ class TokenService {
         .build()
 
     fun realm() = realm
-    fun audicences() = audience
+    fun audicence() = audience
     fun verifier(): JWTVerifier = verifier
 
     fun generatedToken(userId: String): String {
@@ -33,20 +32,6 @@ class TokenService {
                 .sign(algorithm)
         }catch (ex: JWTVerificationException){
             throw IllegalArgumentException(util.ErrorCodes.TOKEN_GENERATION_ERROR.message)
-        }
-    }
-
-    fun retrieveIdByToken(token: String): String {
-        return try {
-            val decodedJwt = JWT.require(algorithm)
-                .withAudience(audience)
-                .withIssuer()
-                .build()
-                .verify(token)
-            decodedJwt.subject
-
-        }catch (ex: JWTVerificationException){
-            throw IllegalArgumentException(util.ErrorCodes.INVALID_TOKEN.message)
         }
     }
 }

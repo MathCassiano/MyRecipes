@@ -1,11 +1,47 @@
 package com.br.plugins
 
-import com.auth0.jwt.JWT
-import com.auth0.jwt.algorithms.Algorithm
+import com.br.domain.services.token.TokenService
+import com.br.domain.services.user.GetUserByIdService
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
+import org.koin.ktor.ext.inject
 
 fun Application.configureSecurity() {
 
+
+    val getUserByIdService by inject<GetUserByIdService>()
+    val tokenService by inject<TokenService>()
+
+    authentication {
+        jwt {
+            verifier(tokenService.verifier())
+            realm = tokenService.realm()
+            validate { jwtCredential ->
+                validateCredential(jwtCredential, tokenService,getUserByIdService )
+            }
+        }
+    }
+}
+
+suspend fun validateCredential(
+    jwtCredential: JWTCredential,
+    tokenService: TokenService,
+    getUserByIdService: GetUserByIdService
+): Principal {
+    if(jwtCredential.audience.contains(tokenService.audicence())) {
+        val subject = jwtCredential.subject
+        if(!subject.isNullOrBlank()) {
+           val user = getUserByIdService.getUserById((subject))
+            if(user != null) {
+                return user
+            }else{
+                throw IllegalArgumentException("Usuário não encontrado para o ID: $subject")
+            }
+        }else{
+            throw IllegalArgumentException("Subject é nulo ou vazio")
+        }
+    }else{
+        throw IllegalArgumentException("Audience não corresponde")
+    }
 }

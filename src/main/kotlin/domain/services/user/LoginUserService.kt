@@ -1,11 +1,10 @@
-package infra.repository.user
+package com.br.domain.services.user
 
 import application.payloads.AuthUserRequest
 import application.payloads.reponses.TokenResponse
 import com.br.domain.services.password.BCryptPasswordService
 import com.br.domain.services.token.TokenService
 import com.br.infra.repository.user.UserReadOnlyRepository
-import com.br.infra.repository.user.UserRepository
 import domain.validations.AuthUserRequestValidation
 import util.ErrorCodes
 
@@ -16,7 +15,7 @@ class LoginUserService(
     private val bCryptPasswordService: BCryptPasswordService
 ) {
 
-    suspend fun loginUser(request: AuthUserRequest): TokenResponse{
+    suspend fun loginUser(request: AuthUserRequest): TokenResponse {
 
         val tokenResponse = authUserRequestValidation.validator(request)
         if(!tokenResponse.isSuccessful){

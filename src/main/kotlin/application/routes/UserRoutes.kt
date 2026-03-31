@@ -2,30 +2,51 @@ package com.br.application.routes
 
 import application.payloads.AuthUserRequest
 import com.br.application.payloads.requests.AddUserRequest
+import com.br.domain.extensions.getUserAuthenticaiton
 import com.br.domain.services.user.AddUserService
+import com.br.domain.services.user.GetProfileUserService
 import com.br.util.Constants
-import infra.repository.user.LoginUserService
+import com.br.domain.services.user.LoginUserService
+import domain.entity.User
 import io.ktor.client.plugins.ServerResponseException
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.log
+import io.ktor.server.auth.authenticate
+import io.ktor.server.auth.authentication
 import io.ktor.server.request.receiveNullable
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.application
+import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import util.ErrorCodes
 
 fun Route.usersRoutes(
     addUserService: AddUserService,
-    loginUserService: LoginUserService
+    loginUserService: LoginUserService,
+    getProfileUserService: GetProfileUserService
 ) {
     route(Constants.USER_ROUTE){
+            authenticate {
+                getUserProfile(getProfileUserService)
+            }
             createUser(addUserService)
             loginUser(loginUserService)
     }
 }
-
+fun Route.getUserProfile(getProfileUserService: GetProfileUserService){
+        get("/profile"){
+            try {
+                val userId = call.getUserAuthenticaiton()
+                    val userResponse = getProfileUserService.getProfileUserById(userId)
+                    call.respond(userResponse)
+            }catch (e: ServerResponseException){
+                application.log.error(e.message)
+                call.respond(HttpStatusCode.BadRequest)
+            }
+        }
+}
 fun Route.loginUser(loginUserService: LoginUserService) {
     post("/login") {
         try {

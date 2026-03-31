@@ -3,7 +3,9 @@ package com.br.di
 import com.br.domain.services.password.BCryptPasswordService
 import com.br.domain.services.token.TokenService
 import com.br.domain.services.user.AddUserService
-import infra.repository.user.LoginUserService
+import com.br.domain.services.user.GetProfileUserService
+import com.br.domain.services.user.GetUserByIdService
+import com.br.domain.services.user.LoginUserService
 import org.koin.dsl.module
 
 
@@ -13,6 +15,8 @@ object ServiceModule {
         single<AddUserService>{ AddUserService(get(), get(), get(), get()) }
         single<LoginUserService> { LoginUserService(get(), get(), get(), get()) }
 
+        single { GetProfileUserService(get()) }
+        single { GetUserByIdService(get()) }
         single<TokenService> { TokenService() }
         single<BCryptPasswordService> { BCryptPasswordService() }
     }
